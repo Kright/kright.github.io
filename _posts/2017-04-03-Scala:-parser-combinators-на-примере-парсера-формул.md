@@ -1,10 +1,12 @@
 ---
-title: "Scala: parser combinators на примере парсера формул"
-author: kright
-permalink: /2017/04/03/scala-parser-combinators-na-primere-parsera-formul/
 redirect_from:
   - /2017/04/03/Scala-parser-combinators-%D0%BD%D0%B0-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%B5-%D0%BF%D0%B0%D1%80%D1%81%D0%B5%D1%80%D0%B0-%D1%84%D0%BE%D1%80%D0%BC%D1%83%D0%BB.html
+permalink: /2017/04/03/scala-parser-combinators-na-primere-parsera-formul/
+title: "Scala: parser combinators на примере парсера формул"
+author: Kright
+date: 2017-04-03
 ---
+
 # Scala: parser combinators на примере парсера формул
 
 Время от времени у меня возникает желание придумать свой собственный маленький язык программирования и написать интерпретатор. В этот раз я начал писать на scala, узнал про библиотеку parser combinators, и был поражён: оказывается, можно писать парсеры легко и просто. Чтобы не превращать статью в пособие по "рисованию совы", ниже приведёна реализация разбора и вычисления выражений типа "1 + 2 * sin(pi / 2)".

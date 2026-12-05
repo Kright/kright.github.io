@@ -2,9 +2,6 @@ from pathlib import Path
 from typing import List, Dict
 import shutil
 import logging
-import textwrap
-import csv
-from datetime import datetime
 from slugify import slugify
 import re
 import urllib.parse
@@ -13,14 +10,12 @@ site_root = Path(".")
 articles_dir = site_root / "../my-articles"
 posts_dir = site_root / "_posts"
 assets_images_dir = site_root / "assets" / "images"
-dates_file = site_root / "_preprocessing_code" / "dates.csv"
 
 logging.basicConfig(level=logging.DEBUG)
 log = logging.getLogger("main")
 
 assert articles_dir.exists()
 assert posts_dir.exists()
-assert dates_file.exists()
 
 
 # %%
@@ -84,27 +79,43 @@ def split_lang(article_path: Path) -> tuple[str, str | None]:
     return article_path.stem, None
 
 
-def get_original(article_path: Path) -> Path | None:
-    base_stem, lang = split_lang(article_path)
-    if lang is None:
-        return None
-    for ext in [".md", ".html"]:
-        original = article_path.with_name(base_stem + ext)
-        if original.exists():
-            return original
-    return None
-
-
 def has_translation(article_path: Path) -> bool:
     return any(article_path.with_name(f"{article_path.stem}.{lang}{ext}").exists()
                for lang in translation_langs for ext in [".md", ".html"])
 
 
-def add_frontmatter_defaults(article_text: str, values: Dict[str, str]) -> str:
-    """Дописывает в front matter поля, которых там ещё нет"""
-    head = article_text[:article_text.index('\n---', 3)]
-    missing = "".join(f"{key}: {value}\n" for key, value in values.items() if f"\n{key}:" not in head)
-    return "---\n" + missing + article_text[4:]
+# %%
+# У каждой статьи есть front matter, в нём обязательны `title` и `date` (дата публикации).
+def split_frontmatter(article_path: Path) -> tuple[str, str]:
+    """'---\\ntitle: "Статья"\\n---\\nтекст' -> ('title: "Статья"\\n', 'текст')"""
+    match = re.match(r'---\n(.*?\n)---[ \t]*\n', article_path.read_text(), re.DOTALL)
+    if match is None:
+        raise ValueError(f"{article_path}: нет front matter")
+    return match.group(1), match.string[match.end():]
+
+
+def frontmatter_fields(frontmatter: str) -> Dict[str, str]:
+    """Поля верхнего уровня; от многострочного значения остаётся только первая строка"""
+    return dict(re.findall(r'^(\w+): *(.*)$', frontmatter, re.MULTILINE))
+
+
+def read_date(article_path: Path) -> str:
+    fields = frontmatter_fields(split_frontmatter(article_path)[0])
+    if "title" not in fields:
+        raise ValueError(f"{article_path}: во front matter нет title")
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', fields.get("date", "")):
+        raise ValueError(f"{article_path}: во front matter нужна дата публикации в виде 'date: 2026-01-31'")
+    return fields["date"]
+
+
+def add_missing_fields(frontmatter: str, fields: Dict[str, str | List[str]]) -> str:
+    def to_yaml(key: str, value: str | List[str]) -> str:
+        if isinstance(value, list):
+            return f"{key}:\n" + "".join(f"  - {item}\n" for item in value)
+        return f"{key}: {value}\n"
+
+    existing = frontmatter_fields(frontmatter)
+    return "".join(to_yaml(key, value) for key, value in fields.items() if key not in existing) + frontmatter
 
 
 # %%
@@ -142,7 +153,7 @@ def process_article(article_path: Path, date: str, date_by_name: Dict[str, str],
         images_dir = article_path.parent / 'img'
 
     article_path_new = posts_dir / f"{date}-{article_path.name.replace(' ', '-')}"
-    article_text = article_path.read_text()
+    frontmatter, article_text = split_frontmatter(article_path)
 
     if article_path.suffix == ".md":
         images_names_list = []
@@ -177,39 +188,15 @@ def process_article(article_path: Path, date: str, date_by_name: Dict[str, str],
     permalink = f"/{date.replace('-', '/')}/{slugify(article_path.stem)}/"
     redirect_from = generate_old_jekyll_url(article_path.stem, date)
 
-    # только первая буква: str.capitalize() портит "OpenGL", "Scala" и т.п.
     base_stem, lang = split_lang(article_path)
-    title = base_stem[:1].upper() + base_stem[1:]
-
-    frontmatter = textwrap.dedent(f"""\
-        ---
-        title: "{title}"
-        author: kright
-        permalink: {permalink}
-        redirect_from:
-          - {redirect_from}
-        ---
-        """)
-
-    if not article_text.startswith('---'):
-        article_text = frontmatter + article_text
-    
-    if "\npermalink: " not in article_text:
-        article_text = f"---\n" + f"permalink: {permalink}\n" + article_text[4:]
-        
-    if "\nredirect_from:" not in article_text:
-        article_text = textwrap.dedent(f"""\
-            ---
-            redirect_from:
-              - {redirect_from}
-            """) + article_text[4:]
-
-    defaults = {"title": f'"{title}"'}
+    generated_fields: Dict[str, str | List[str]] = {}
     if lang is not None:
-        defaults["lang"] = lang
+        generated_fields["lang"] = lang
     if lang is not None or has_translation(article_path):
-        defaults["ref"] = slugify(base_stem)
-    article_text = add_frontmatter_defaults(article_text, defaults)
+        generated_fields["ref"] = slugify(base_stem)
+    generated_fields["redirect_from"] = [redirect_from]
+    generated_fields["permalink"] = permalink
+    article_text = "---\n" + add_missing_fields(frontmatter, generated_fields) + "---\n" + article_text
 
     if not dry_run:
         shutil.copy(article_path, article_path_new)
@@ -222,32 +209,7 @@ def process_article(article_path: Path, date: str, date_by_name: Dict[str, str],
 
 # %%
 
-def load_dates() -> Dict[str, str]:
-    with open(dates_file) as csvfile:
-        reader = csv.reader(csvfile)
-        return {
-            name: date for name, date in reader
-        }
-
-
-def get_missed_articles(articles_lst: List[Path], date_by_name: Dict[str, str]) -> List[Path]:
-    return [article for article in articles_lst if article.name not in date_by_name]
-
-
-def append_dates(missed_articles: List[Path]) -> Dict[str, str]:
-    current_date: str = datetime.today().strftime('%Y-%m-%d')
-    with open(dates_file, 'a') as csvfile:
-        writer = csv.writer(csvfile)
-        known_dates = load_dates()
-        for article in missed_articles:
-            # перевод получает дату оригинала, а не сегодняшнюю
-            original = get_original(article)
-            date = known_dates.get(original.name, current_date) if original else current_date
-            writer.writerow([article.name, date])
-    return load_dates()
-
-
-date_by_name = append_dates(missed_articles=get_missed_articles(articles_lst, load_dates()))
+date_by_name = {article.name: read_date(article) for article in articles_lst}
 
 for article in articles_lst:
     process_article(article_path=article, date=date_by_name[article.name], date_by_name=date_by_name, dry_run=False)

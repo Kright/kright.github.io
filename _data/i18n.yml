@@ -4,6 +4,7 @@ ru:
   notes: Заметки
   about: Обо мне
   other_language: На английском
+  updated: обновлено
   months: [января, февраля, марта, апреля, мая, июня, июля, августа, сентября, октября, ноября, декабря]
   months_short: [янв, фев, мар, апр, мая, июн, июл, авг, сен, окт, ноя, дек]
 en:
@@ -12,5 +13,6 @@ en:
   notes: Notes
   about: About
   other_language: In Russian
+  updated: updated
   months: [January, February, March, April, May, June, July, August, September, October, November, December]
   months_short: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]

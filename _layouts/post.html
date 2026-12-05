@@ -6,7 +6,13 @@ layout: default
 {%- assign body = content | strip -%}
 {%- assign first_tag = body | slice: 0, 3 %}
 <article class="post">
-  <time class="post-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d" }} {{ t.months[month] }} {{ page.date | date: "%Y" }}</time>
+  <div class="post-date">
+    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d" }} {{ t.months[month] }} {{ page.date | date: "%Y" }}</time>
+    {%- if page.last_modified_at %}
+    {%- assign modified_month = page.last_modified_at | date: "%-m" | minus: 1 %}
+    · {{ t.updated }} <time datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: "%-d" }} {{ t.months[modified_month] }} {{ page.last_modified_at | date: "%Y" }}</time>
+    {%- endif %}
+  </div>
   {%- comment %} у части статей заголовок уже есть в тексте - не дублируем его {% endcomment %}
   {%- if first_tag != "<h1" %}
   <h1>{{ page.title }}</h1>

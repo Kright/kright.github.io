@@ -13,7 +13,7 @@ ref: prostor-home
 
 <p class="links">
   <a href="https://github.com/Kright/Prostor">GitHub</a>
-  <a href="https://github.com/Kright/Prostor/blob/main/docs/game-agents.md">Документация для агента</a>
+  <a href="https://github.com/Kright/Prostor/blob/master/docs/game-agents.md">Документация для агента</a>
   <a href="#try">Как попробовать</a>
   <a href="#notes">Заметки о движке</a>
 </p>
@@ -74,7 +74,7 @@ sbt islands/run
 
 Первый запуск несколько минут компилирует движок. Мышь управляет самолётом, Shift и Ctrl - газом, а Tab переключает закат, облака, деревню в сумерках и звёзды.
 
-Как подключить движок к своему проекту, написано в [README](https://github.com/Kright/Prostor#readme). Если игру будет писать агент, дайте ему [docs/game-agents.md](https://github.com/Kright/Prostor/blob/main/docs/game-agents.md).
+Как подключить движок к своему проекту, написано в [README](https://github.com/Kright/Prostor#readme). Если игру будет писать агент, дайте ему [docs/game-agents.md](https://github.com/Kright/Prostor/blob/master/docs/game-agents.md).
 
 ## Чего пока нет
 

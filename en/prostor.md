@@ -13,7 +13,7 @@ ref: prostor-home
 
 <p class="links">
   <a href="https://github.com/Kright/Prostor">GitHub</a>
-  <a href="https://github.com/Kright/Prostor/blob/main/docs/game-agents.md">Docs for your agent</a>
+  <a href="https://github.com/Kright/Prostor/blob/master/docs/game-agents.md">Docs for your agent</a>
   <a href="#try">Try it</a>
   <a href="#notes">Notes about the engine</a>
 </p>
@@ -74,7 +74,7 @@ sbt islands/run
 
 The first run spends a few minutes compiling the engine. The mouse steers the plane, Shift and Ctrl are the throttle, and Tab switches between the sunset, the clouds, a village at dusk and the stars.
 
-How to add the engine to your own project is described in the [README](https://github.com/Kright/Prostor#readme). If an agent is going to write the game, give it [docs/game-agents.md](https://github.com/Kright/Prostor/blob/main/docs/game-agents.md).
+How to add the engine to your own project is described in the [README](https://github.com/Kright/Prostor#readme). If an agent is going to write the game, give it [docs/game-agents.md](https://github.com/Kright/Prostor/blob/master/docs/game-agents.md).
 
 ## What's not there yet
 

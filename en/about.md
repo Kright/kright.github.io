@@ -25,3 +25,5 @@ Most of my experience is around Scala/Kotlin/Java, but I also know Python + ML, 
 From time to time I start pet projects such as games or my own programming language, though not that many of them have made it to real-world use.
 
 My most advanced project is a library for 3D geometry and physics built on top of the geometric algebra PGA(3, 0, 1): [https://github.com/Kright/KrightGameTools](https://github.com/Kright/KrightGameTools), and a car simulator built on top of it: [youtube](https://www.youtube.com/watch?v=wqt0ylxBqnU)
+
+I'm also making Prostor, a graphics engine in Scala 3 and Vulkan for AI agents: [kright.me/en/prostor](https://kright.me/en/prostor/)

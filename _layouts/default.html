@@ -32,6 +32,7 @@
     <a class="brand" href="{{ t.home_url }}">{{ site.title }}</a>
     <nav>
       <a href="{{ t.home_url }}"{% if page.url == t.home_url %} aria-current="page"{% endif %}>{{ t.notes }}</a>
+      <a href="{{ t.prostor_url }}"{% if page.url == t.prostor_url %} aria-current="page"{% endif %}>Prostor</a>
       <a href="{{ t.about_url }}"{% if page.url == t.about_url %} aria-current="page"{% endif %}>{{ t.about }}</a>
       {%- if translation %}
       <a class="lang-switch" href="{{ translation.url }}" hreflang="{{ translation.lang }}" lang="{{ translation.lang }}">{{ translation.lang | upcase }}</a>

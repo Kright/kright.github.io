@@ -12,6 +12,9 @@ layout: default
     {%- assign modified_month = page.last_modified_at | date: "%-m" | minus: 1 %}
     · {{ t.updated }} <time datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: "%-d" }} {{ t.months[modified_month] }} {{ page.last_modified_at | date: "%Y" }}</time>
     {%- endif %}
+    {%- if page.tags contains "prostor" %}
+    · <a href="{{ t.prostor_url }}">Prostor</a>
+    {%- endif %}
   </div>
   {%- comment %} у части статей заголовок уже есть в тексте - не дублируем его {% endcomment %}
   {%- if first_tag != "<h1" %}

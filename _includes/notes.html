@@ -1,11 +1,11 @@
 {%- comment %}
-  Список заметок для главной на языке include.lang:
+  Список заметок из include.posts (все - site.posts, по тегу - site.tags.<тег>) для страницы на языке include.lang:
   сначала заметки на этом языке, потом (отдельной секцией) заметки на другом языке,
   у которых нет перевода на этот. Перевод - это пост с тем же `ref` во front matter.
 {% endcomment -%}
 {%- assign t = site.data.i18n[include.lang] -%}
-{%- assign own = site.posts | where: "lang", include.lang -%}
-{%- assign foreign = site.posts | where_exp: "post", "post.lang != include.lang" -%}
+{%- assign own = include.posts | where: "lang", include.lang -%}
+{%- assign foreign = include.posts | where_exp: "post", "post.lang != include.lang" -%}
 {%- assign untranslated = "" | split: "" -%}
 {%- for post in foreign -%}
   {%- assign twins = "" | split: "" -%}

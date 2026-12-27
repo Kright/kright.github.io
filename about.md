@@ -24,3 +24,5 @@ ref: about
 Периодически пробую делать pet-проекты типа игр или создания своего языка программирования, но до реального применения довёл не так уж и много.
 
 Мой самый продвинутый проект: библиотека для геометрии и физики в 3д поверх геометрической алгебры PGA(3, 0, 1): [https://github.com/Kright/KrightGameTools](https://github.com/Kright/KrightGameTools), а так же автосимулятор поверх неё: [youtube](https://www.youtube.com/watch?v=wqt0ylxBqnU)
+
+Ещё делаю Prostor - графический движок на Scala 3 и Vulkan для ИИ-агентов: [kright.me/prostor](https://kright.me/prostor/)

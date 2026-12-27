@@ -1,6 +1,7 @@
 ru:
   home_url: /
   about_url: /about.html
+  prostor_url: /prostor/
   notes: Заметки
   about: Обо мне
   other_language: На английском
@@ -10,6 +11,7 @@ ru:
 en:
   home_url: /en/
   about_url: /en/about.html
+  prostor_url: /en/prostor/
   notes: Notes
   about: About
   other_language: In Russian

@@ -1,0 +1,34 @@
+{%- comment %} Кнопка, которая копирует промпт из prostor-prompt.txt, и сам промпт под спойлером {% endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- capture prompt %}{% include prostor-prompt.txt %}{% endcapture -%}
+<div class="agent">
+<button type="button" class="agent-copy" data-done="{{ t.prompt_copied }}" hidden>{{ t.copy_prompt }}</button>
+<details class="agent-text">
+<summary>{{ t.show_prompt }}</summary>
+<pre>{{ prompt | strip | escape }}</pre>
+</details>
+</div>
+<script>
+  (function () {
+    const root = document.querySelector(".agent");
+    const copy = root.querySelector(".agent-copy");
+    const text = root.querySelector(".agent-text");
+    const prompt = text.querySelector("pre");
+    const label = copy.textContent;
+    let timer;
+
+    copy.hidden = false;
+    copy.addEventListener("click", async function () {
+      try {
+        await navigator.clipboard.writeText(prompt.textContent);
+        copy.textContent = copy.dataset.done;
+        clearTimeout(timer);
+        timer = setTimeout(function () { copy.textContent = label; }, 2000);
+      } catch (e) {
+        // браузер не дал доступ к буферу - показываем промпт уже выделенным
+        text.open = true;
+        getSelection().selectAllChildren(prompt);
+      }
+    });
+  })();
+</script>

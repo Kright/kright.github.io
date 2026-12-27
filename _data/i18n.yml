@@ -6,6 +6,9 @@ ru:
   about: Обо мне
   other_language: На английском
   updated: обновлено
+  copy_prompt: Скопировать промпт для агента
+  prompt_copied: Скопировано
+  show_prompt: Что в промпте
   months: [января, февраля, марта, апреля, мая, июня, июля, августа, сентября, октября, ноября, декабря]
   months_short: [янв, фев, мар, апр, мая, июн, июл, авг, сен, окт, ноя, дек]
 en:
@@ -16,5 +19,8 @@ en:
   about: About
   other_language: In Russian
   updated: updated
+  copy_prompt: Copy agent prompt
+  prompt_copied: Copied
+  show_prompt: What's in the prompt
   months: [January, February, March, April, May, June, July, August, September, October, November, December]
   months_short: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]

@@ -11,6 +11,8 @@ ref: prostor-home
 
 ![A plane over islands at sunset](/assets/images/prostor/islands.jpg)
 
+{% include agent-prompt.html %}
+
 <p class="links">
   <a href="https://github.com/Kright/Prostor">GitHub</a>
   <a href="https://github.com/Kright/Prostor/blob/master/docs/game-agents.md">Docs for your agent</a>

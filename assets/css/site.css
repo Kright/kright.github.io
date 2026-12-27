@@ -352,6 +352,39 @@ mjx-container[display="true"] {
   text-decoration: none;
 }
 
+.agent {
+  margin: 0 0 1.1em;
+}
+
+.agent-copy {
+  padding: 0.35em 0.9em;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.agent-copy:hover {
+  filter: brightness(1.12);
+}
+
+.agent-text {
+  margin-top: 0.6rem;
+}
+
+.agent-text > summary {
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.agent-text pre {
+  margin: 0.5rem 0 0;
+  white-space: pre-wrap;
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));

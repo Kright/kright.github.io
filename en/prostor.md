@@ -15,6 +15,7 @@ ref: prostor-home
 
 <p class="links">
   <a href="https://github.com/Kright/Prostor">GitHub</a>
+  <a href="https://www.youtube.com/watch?v=Yk99zl-ugh0" hreflang="ru">Video with cars and a plane (in Russian)</a>
   <a href="https://github.com/Kright/Prostor/blob/master/docs/game-agents.md">Docs for your agent</a>
   <a href="#try">Try it</a>
   <a href="#notes">Notes about the engine</a>

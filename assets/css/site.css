@@ -455,6 +455,11 @@ h2.section {
   color: var(--accent);
 }
 
+/* среди обычного текста заметка цвета текста не похожа на ссылку */
+.project .post-list a {
+  color: var(--accent);
+}
+
 /* ---------- code ---------- */
 
 code,
